@@ -9,6 +9,13 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Database
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(unset)_ | Postgres connection URL, e.g. `postgresql://<host>:5432/<db>` (injected by the system's `uses: postgres`; no credentials in docs). Required for the task endpoints: when unset they answer `503`. Read when the service starts. |
+| `TEST_DATABASE_URL` | _(unset)_ | Tests only: a Postgres the tests may drop the `tasks` table in; without it the tests start a `postgres:17-alpine` testcontainer. |
+
 ## Observability
 
 | Variable | Default | Description |

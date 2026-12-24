@@ -107,9 +107,4 @@ def test_both_fields_invalid_names_both():  # AC-001.5, AC-001.6
         assert {"title", "due_date"} <= _fields(response)
 
 
-def test_tasks_do_not_survive_restart():  # AC-001.7
-    with TestClient(app) as c:
-        assert c.post("/tasks", json={"title": "Buy milk"}).status_code == 201
-        assert len(c.get("/tasks").json()) == 1
-    with TestClient(app) as c:
-        assert c.get("/tasks").json() == []
+# AC-001.7 (tasks do not survive a restart) is retired: replaced by AC-002.1.
