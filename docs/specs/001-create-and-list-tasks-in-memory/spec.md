@@ -23,10 +23,10 @@ As a client of the Task API, I want to list all tasks, so that I can see what ha
 - **AC-001.1** Given the service is running, when a client sends `POST /tasks` with `{"title": "Buy milk", "due_date": "2027-01-15"}`, then the response is `201` with a JSON object holding a server-assigned non-empty string `id`, `title` `"Buy milk"` and `due_date` `"2027-01-15"`. (smoke)
 - **AC-001.2** Given the service is running, when a client sends `POST /tasks` with only `{"title": "Call Bob"}`, then the response is `201` and the returned task has `due_date` `null`. (smoke)
 - **AC-001.3** Given tasks were created, when a client sends `GET /tasks`, then the response is `200` with a JSON array holding every created task, oldest first, each with the same `id`, `title` and `due_date` its creation returned, and the ids are all different. (smoke)
-- **AC-001.4** Given no task has been created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.2 on 2026-12-24: Given no task has been created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
 - **AC-001.5** Given the service is running, when a client sends `POST /tasks` whose `title` is missing, not a string, empty, only whitespace, or longer than 200 characters, then the response is `422` naming the `title` field, and a following `GET /tasks` lists no new task.
 - **AC-001.6** Given the service is running, when a client sends `POST /tasks` whose `due_date` is not a calendar date in `YYYY-MM-DD` form (for example `"15.01.2027"`, `"2027-02-30"` or `42`), then the response is `422` naming the `due_date` field, and a following `GET /tasks` lists no new task.
-- **AC-001.7** Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
+- ~~**AC-001.7**~~ superseded by AC-002.1 on 2026-12-24: Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
 
 ## Non-goals
 
@@ -56,3 +56,5 @@ As a client of the Task API, I want to list all tasks, so that I can see what ha
 - 2026-12-24 approved
 - 2026-12-24 building
 - 2026-12-24 done
+- 2026-12-24 AC-001.7 superseded by AC-002.1
+- 2026-12-24 AC-001.4 superseded by AC-002.2
