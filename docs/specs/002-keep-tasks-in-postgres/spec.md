@@ -1,7 +1,7 @@
 ---
 spec_id: 002-keep-tasks-in-postgres
 title: Keep tasks in Postgres
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard52-gitops:001-persistent-tasks-in-postgres-with-a-web
@@ -153,3 +153,4 @@ back well inside the web UI's 8 s timeout. Tests need a real Postgres (e.g. a co
 - 2026-12-24 created from the system plan, with its criteria (spec 147)
 - 2026-12-24 approved
 - 2026-12-24 building
+- 2026-12-24 done
