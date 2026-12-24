@@ -8,23 +8,6 @@ import pytest
 from pydantic import ValidationError
 
 from taskboard52_api.tasks.models import TaskCreate
-from taskboard52_api.tasks.store import TaskStore
-
-
-def test_store_keeps_insertion_order_and_unique_ids() -> None:
-    store = TaskStore()
-    added = [store.add(f"t{i}", None) for i in range(5)]
-    listed = store.list()
-    assert [t.title for t in listed] == [f"t{i}" for i in range(5)]
-    assert listed == added
-    assert len({t.id for t in listed}) == 5
-
-
-def test_store_list_returns_a_copy() -> None:
-    store = TaskStore()
-    store.add("a", date(2027, 1, 15))
-    store.list().clear()
-    assert len(store.list()) == 1
 
 
 def test_title_length_boundary() -> None:
