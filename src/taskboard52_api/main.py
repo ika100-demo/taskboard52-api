@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import Response
@@ -13,13 +15,25 @@ from pydantic import BaseModel
 from . import __version__
 from .logging_config import configure_logging
 from .metrics import MetricsMiddleware
+from .tasks import TaskStore
+from .tasks import router as tasks_router
 from .tracing import configure_tracing, tracing_enabled
 
 configure_logging(level=os.environ.get("LOG_LEVEL", "INFO"))
 if tracing_enabled():
     configure_tracing()
 
-app = FastAPI(title="taskboard52-api", version=__version__)
+
+@asynccontextmanager
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    """Start every service run with an empty task store."""
+    application.state.task_store = TaskStore()
+    yield
+
+
+app = FastAPI(title="taskboard52-api", version=__version__, lifespan=lifespan)
+app.state.task_store = TaskStore()
+app.include_router(tasks_router)
 app.add_middleware(MetricsMiddleware)
 if tracing_enabled():
     FastAPIInstrumentor.instrument_app(app)
