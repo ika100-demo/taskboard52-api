@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Replace the in-memory store with a Postgres store, 503 handler and test fixtures
     files: [src/taskboard52_api/tasks/db.py, src/taskboard52_api/tasks/store.py, src/taskboard52_api/tasks/router.py, src/taskboard52_api/tasks/__init__.py, src/taskboard52_api/main.py, tests/conftest.py, tests/test_tasks_unit.py, docs/env-vars.md, docs/project-notes.md]
