@@ -5,8 +5,9 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 
 import psycopg
 import pytest
@@ -63,6 +64,22 @@ def client() -> Iterator[TestClient]:
     """A TestClient for the application; the lifespan runs: one service start."""
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture()
+def contract_send() -> Iterator[Callable[[str, dict[str, Any]], tuple[int, Any]]]:
+    """Contract check sender: enters the TestClient so the lifespan opens the pool."""
+    with TestClient(app) as c:
+
+        def send(endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
+            method, path = endpoint.split(" ", 1)
+            response = c.request(method, path, json=body)
+            try:
+                return response.status_code, response.json()
+            except ValueError:
+                return response.status_code, response.text
+
+        yield send
 
 
 @pytest.fixture()
