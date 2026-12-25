@@ -1,3 +1,4 @@
+# The names of the gate jobs are required checks: keep them fixed.
 name: ci
 
 on:
