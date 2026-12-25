@@ -31,3 +31,5 @@ See `CLAUDE.md` for the full agent workflow and `devbox.json` for the canonical 
 | Staging / prod | Open a PR in the platform gitops repo or `/instance:promote taskboard52-api --to <env>` |
 
 Image: `ghcr.io/ika100-demo/taskboard52-api` — built and tagged automatically by CI.
+
+Required checks also appear on docs-only pull requests.
